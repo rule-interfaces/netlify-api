@@ -103,7 +103,7 @@
     "GET /sites/{site_id}/traffic_splits/{split_test_id}": "site(_:).splitTest(_:).get",
     "GET /submissions/{submission_id}": "submission(_:).list",
     "GET /user": "user.get",
-    "GET /{account_id}/builds/status": "team(_:).builds.status.list",
+    "GET /{account_id}/builds/status": "teamId(_:).builds.status.list",
     "GET /{account_slug}/members": "team(_:).members.list",
     "GET /{account_slug}/members/{member_id}": "team(_:).member(_:).get",
     "GET /{account_slug}/sites": "team(_:).sites.list",

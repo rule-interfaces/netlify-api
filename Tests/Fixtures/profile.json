@@ -162,7 +162,7 @@
   },
   "steps": {
     "/{account_slug}": "team",
-    "/{account_id}": "team",
+    "/{account_id}": "teamId",
     "/services/{addonName}": "service",
     "/dns_zones/{zone_id}": "dnsZone",
     "/deploy_keys/{key_id}": "deployKey",

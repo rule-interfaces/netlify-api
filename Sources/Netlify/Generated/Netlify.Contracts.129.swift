@@ -1,12 +1,12 @@
 public import Netlify_Types
 
 extension Netlify.Path {
-    public struct TeamStep: Sendable {
+    public struct TeamId: Sendable {
         package let contract: NetlifyContracts.API
         package let accountId: String
     }
 }
 
 extension Netlify.Path {
-    public func team(_ accountId: String) -> Netlify.Path.TeamStep { .init(contract: contract, accountId: accountId) }
+    public func teamId(_ accountId: String) -> Netlify.Path.TeamId { .init(contract: contract, accountId: accountId) }
 }
