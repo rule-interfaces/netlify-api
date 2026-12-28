@@ -1,0 +1,213 @@
+{
+  "namespace": "Netlify",
+  "reserved": [
+    "file_path",
+    "path",
+    "package"
+  ],
+  "integers": [
+    "/definitions/deploy/properties/review_id"
+  ],
+  "corrections": {
+    "paths": {
+      "/api/v1/sites/{site_id}/env": null,
+      "/sites/{site_id}/env": {
+        "get": {
+          "tags": [
+            "environmentVariables"
+          ],
+          "operationId": "getSiteEnvVars",
+          "summary": "List environment variables for a site",
+          "parameters": [
+            {
+              "name": "context_name",
+              "description": "Filter by deploy context",
+              "required": false,
+              "in": "query",
+              "type": "string",
+              "enum": [
+                "all",
+                "dev",
+                "dev-server",
+                "branch-deploy",
+                "deploy-preview",
+                "production"
+              ]
+            },
+            {
+              "name": "scope",
+              "description": "Filter by scope",
+              "required": false,
+              "in": "query",
+              "type": "string",
+              "enum": [
+                "builds",
+                "functions",
+                "runtime",
+                "post_processing"
+              ]
+            },
+            {
+              "name": "site_id",
+              "description": "Scope response to site_id",
+              "required": true,
+              "type": "string",
+              "in": "path"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/envVar"
+                }
+              }
+            },
+            "default": {
+              "$ref": "#/responses/error"
+            }
+          },
+          "description": "Returns all environment variables for a site. This convenience method behaves the same as `getEnvVars` but doesn't require an `account_id` as input."
+        }
+      },
+      "/sites/{site_id}/deploys#Content-Type=application/zip": {
+        "post": {
+          "operationId": "createSiteDeployFromZip",
+          "tags": [
+            "deploy"
+          ],
+          "consumes": [
+            "application/zip"
+          ],
+          "parameters": [
+            {
+              "name": "site_id",
+              "type": "string",
+              "in": "path",
+              "required": true
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "in": "query"
+            },
+            {
+              "name": "file_body",
+              "in": "body",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "$ref": "#/definitions/deploy"
+              }
+            },
+            "default": {
+              "$ref": "#/responses/error"
+            }
+          }
+        }
+      },
+      "/ai-gateway/providers": {
+        "get": {
+          "responses": {
+            "200": {
+              "schema": {
+                "properties": {
+                  "providers": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "definitions": {
+      "deployFiles": {
+        "properties": {
+          "files": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "functions": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "edge_functions": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "steps": {
+    "/{account_slug}": "team",
+    "/{account_id}": "team",
+    "/services/{addonName}": "service",
+    "/dns_zones/{zone_id}": "dnsZone",
+    "/deploy_keys/{key_id}": "deployKey",
+    "/deploys/{deploy_id}/files/{path}": "file",
+    "/sites/{site_id}/files/{file_path}": "file",
+    "/sites/{site_id}/plugins/{package}": "plugin",
+    "/sites/{site_id}/build_hooks/{id}": "buildHook",
+    "/sites/{site_id}/dev_server_hooks/{id}": "devServerHook",
+    "/sites/{site_id}/agent_runner_hooks/{id}": "agentRunnerHook",
+    "/agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}": "session",
+    "/deploys/{deploy_id}/functions/{name}": "function",
+    "/deploys/{deploy_id}/server/{code_sha}": "server",
+    "/deploys/{deploy_id}/edge_functions/{code_sha}": "edgeFunction",
+    "/sites/{site_id}/database/migrations/{name}": "migration",
+    "/sites/{site_id}/database/migrations/{deploy_id}": "migrations"
+  },
+  "operations": {
+    "PUT /accounts/{account_id}": "update",
+    "PUT /{account_slug}/members/{member_id}": "update",
+    "PUT /sites/{site_id}/metadata": "update",
+    "PUT /sites/{site_id}/snippets/{snippet_id}": "update",
+    "PUT /sites/{site_id}/build_hooks/{id}": "update",
+    "PUT /sites/{site_id}/dev_server_hooks/{id}": "update",
+    "PUT /sites/{site_id}/agent_runner_hooks/{id}": "update",
+    "PUT /sites/{site_id}/assets/{asset_id}": "update",
+    "PUT /sites/{site_id}/traffic_splits/{split_test_id}": "update",
+    "PUT /sites/{site_id}/services/{addon}/instances/{instance_id}": "update",
+    "PUT /hooks/{hook_id}": "update",
+    "PUT /sites/{site_id}/deploys/{deploy_id}": "update",
+    "PUT /sites/{site_id}/plugins/{package}": "update",
+    "PUT /deploys/{deploy_id}/files/{path}": "upload",
+    "PUT /deploys/{deploy_id}/functions/{name}": "upload",
+    "PUT /deploys/{deploy_id}/edge_functions/{code_sha}": "upload",
+    "PUT /deploys/{deploy_id}/server/{code_sha}": "upload",
+    "PUT /sites/{site_id}/enable": "run",
+    "PUT /sites/{site_id}/disable": "run",
+    "PUT /sites/{site_id}/rollback": "run",
+    "PUT /sites/{site_id}/unlink_repo": "run",
+    "PUT /sites/{site_id}/dns": "configure",
+    "PUT /dns_zones/{zone_id}/transfer": "run",
+    "POST /sites/{site_id}/deploys#Content-Type=application/zip": "createZip",
+    "POST /deploys/{deploy_id}/plugin_runs": "createPluginRun",
+    "POST /sites/{site_id}/agent_runners": "createAgentRunner",
+    "POST /agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}/answers": "answer",
+    "POST /sites/{site_id}/database/migrations/{deploy_id}": "run",
+    "POST /{account_slug}/sites": "createInTeam"
+  }
+}
