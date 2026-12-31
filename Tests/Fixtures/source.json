@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/netlify/open-api/master/swagger.yml",
+    "file": "Tests/Fixtures/swagger.yml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/netlify/open-api/master/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]

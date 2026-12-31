@@ -1,9 +1,9 @@
 # Notice
 
 `swagger.yml` in this folder is the description of Netlify's API, copied unchanged from
-https://github.com/netlify/open-api at commit `d9d0dcda713f47b674d37f93949c8c3895f4226b` (committed 17 December 2026).
-It was copied on 28 December 2026. It is licensed under the MIT Licence, Copyright (c) 2016 Netlify,
-the text of which is in `LICENSE`, unchanged from that commit.
+https://github.com/netlify/open-api on `master`. The weekly update (`.github/workflows/update.yml`) copies it again, from the address in `source.json`, so the history of the file says when its copy was made.
+It is licensed under the MIT Licence, Copyright (c) 2016 Netlify,
+the text of which is in `LICENSE`, unchanged from there; the update stops when that text changes.
 
 The file was not changed by us. `profile.json` states, in `corrections`, what is read differently:
 
