@@ -1,4 +1,4 @@
-public import Netlify_Contracts_2
+import Netlify_Contracts_2
 public import Netlify_Types
 
 extension Netlify.Path.Oauth {
@@ -12,7 +12,7 @@ extension Netlify.Path.Oauth {
 }
 
 extension Netlify.Path.Oauth.Tickets {
-    public func create(_ query: NetlifyContracts2.Oauth.Tickets.Request.CreateQuery, _ request: NetlifyContracts2.Oauth.Tickets.Request.Create) async throws(Netlify.Failure) -> Netlify.Ticket {
-        try await self.contract.oauth.tickets.create(query, request)
+    public func create(clientId: String, message: String? = nil) async throws(Netlify.Failure) -> Netlify.Ticket {
+        try await self.contract.oauth.tickets.create(NetlifyContracts2.Oauth.Tickets.Request.CreateQuery(clientId: clientId), NetlifyContracts2.Oauth.Tickets.Request.Create(message: message))
     }
 }

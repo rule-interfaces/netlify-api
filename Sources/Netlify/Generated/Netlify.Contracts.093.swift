@@ -1,5 +1,4 @@
 public import Netlify_Contracts_2
-public import Netlify_Types
 
 extension Netlify.Path.Account.Env {
     public struct Item: Sendable {
@@ -18,12 +17,33 @@ extension Netlify.Path.Account.Env.Item {
         try await self.contract.accounts.env.get(accountId: self.accountId, key: self.key, NetlifyContracts2.Accounts.Env.Request.GetQuery(siteId: siteId))
     }
 
-    public func replace(_ query: NetlifyContracts2.Accounts.Env.Request.ReplaceQuery, _ request: NetlifyContracts2.Accounts.Env.Request.Replace) async throws(Netlify.Failure) -> Netlify.EnvVar {
-        try await self.contract.accounts.env.replace(accountId: self.accountId, key: self.key, query, request)
+    public func replace(
+        siteId: String? = nil,
+        key: String? = nil,
+        scopes: [NetlifyContracts2.Accounts.Env.Request.Replace.Scopes]? = nil,
+        values: [Netlify.EnvVarValue]? = nil,
+        isSecret: Bool? = nil
+    ) async throws(Netlify.Failure) -> Netlify.EnvVar {
+        try await self.contract.accounts.env.replace(
+            accountId: self.accountId,
+            key: self.key,
+            NetlifyContracts2.Accounts.Env.Request.ReplaceQuery(siteId: siteId),
+            NetlifyContracts2.Accounts.Env.Request.Replace(key: key, scopes: scopes, values: values, isSecret: isSecret)
+        )
     }
 
-    public func update(_ query: NetlifyContracts2.Accounts.Env.Request.UpdateQuery, _ request: NetlifyContracts2.Accounts.Env.Request.Update) async throws(Netlify.Failure) -> Netlify.EnvVar {
-        try await self.contract.accounts.env.update(accountId: self.accountId, key: self.key, query, request)
+    public func update(
+        siteId: String? = nil,
+        context: NetlifyContracts2.Accounts.Env.Request.Update.Context? = nil,
+        contextParameter: String? = nil,
+        value: String? = nil
+    ) async throws(Netlify.Failure) -> Netlify.EnvVar {
+        try await self.contract.accounts.env.update(
+            accountId: self.accountId,
+            key: self.key,
+            NetlifyContracts2.Accounts.Env.Request.UpdateQuery(siteId: siteId),
+            NetlifyContracts2.Accounts.Env.Request.Update(context: context, contextParameter: contextParameter, value: value)
+        )
     }
 
     public func delete(siteId: String? = nil) async throws(Netlify.Failure) {

@@ -65,7 +65,7 @@ extension NetlifyContracts2.Deploys.Functions.Request {
 }
 
 extension NetlifyContracts2.Deploys.Functions.Request {
-    public struct UploadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UploadHeaders: Hashable, HTTP.Header.Record {
         public var xNfRetryCount: Int64?
 
         public init(xNfRetryCount: Int64? = nil) {

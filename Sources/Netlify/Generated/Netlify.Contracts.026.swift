@@ -2,7 +2,6 @@ public import Coder
 public import IETF_RFC_3339
 public import JSON
 public import Netlify_Contracts_1
-public import Netlify_Types
 
 extension Netlify.Path {
     public struct Site: Sendable {

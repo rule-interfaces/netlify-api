@@ -1,5 +1,4 @@
 public import Netlify_Contracts_2
-public import Netlify_Types
 
 extension Netlify.Path.AgentRunners {
     public struct UploadUrl: Sendable {

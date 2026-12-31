@@ -1,6 +1,5 @@
 public import Byte
 public import Netlify_Contracts_1
-public import Netlify_Types
 
 extension Netlify.Path.Site {
     public struct Deploys: Sendable {

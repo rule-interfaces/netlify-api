@@ -1,5 +1,4 @@
 public import Netlify_Contracts_1
-public import Netlify_Types
 
 extension Netlify.Path.Site.Database {
     public struct BranchStep: Sendable {
@@ -21,9 +20,15 @@ extension Netlify.Path.Site.Database.BranchStep {
     public func delete() async throws(Netlify.Failure) { try await self.contract.sites.database.branch.delete(siteId: self.siteId, branchId: self.branchId) }
 
     public func reset(
-        _ query: NetlifyContracts1.Sites.Database.Branch.Request.ResetQuery,
-        _ request: NetlifyContracts1.Sites.Database.Branch.Request.Reset
+        force: Bool? = nil,
+        role: NetlifyContracts1.Sites.Database.Branch.Request.ResetQuery.Role? = nil,
+        sourceBranchId: String? = nil
     ) async throws(Netlify.Failure) -> Netlify.ResetDatabaseBranchResponse {
-        try await self.contract.sites.database.branch.reset(siteId: self.siteId, branchId: self.branchId, query, request)
+        try await self.contract.sites.database.branch.reset(
+            siteId: self.siteId,
+            branchId: self.branchId,
+            NetlifyContracts1.Sites.Database.Branch.Request.ResetQuery(force: force, role: role),
+            NetlifyContracts1.Sites.Database.Branch.Request.Reset(sourceBranchId: sourceBranchId)
+        )
     }
 }
