@@ -39,6 +39,32 @@ extension `Netlify.API Tests` {
     }
 
     @Test
+    func `a call that does not reach Netlify fails as unreachable`() async {
+        struct Offline: Swift.Error {}
+        let netlify = Netlify.Path(Netlify.API(sending: { _ in throw Offline() }))
+
+        await #expect(throws: Netlify.Failure.unreachable) {
+            _ = try await netlify.site("site_1").get()
+        }
+    }
+
+    @Test
+    func `a reply that is not the site asked for fails as unreadable`() async {
+        let netlify = Self.answering(.ok, "not JSON")
+
+        await #expect(throws: Netlify.Failure.unreadable) {
+            _ = try await netlify.site("site_1").get()
+        }
+    }
+
+    @Test
+    func `a token made from a string is written as that string`() {
+        let text = Swift.String(repeating: "t", count: 3)
+
+        #expect(Netlify.Token(text).description == text)
+    }
+
+    @Test
     func `a refusal is written as it is read`() throws {
         let failure = Netlify.Failure.refused(.badRequest, code: "bad_state", reason: "no")
         var response = HTTP.Router.Response(status: .ok)
