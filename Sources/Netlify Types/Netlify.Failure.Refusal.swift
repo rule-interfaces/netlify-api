@@ -39,13 +39,13 @@ extension Netlify.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Netlify.Failure.Explanation.coder.serialize(.init(code: Int64(status.code), message: reason, errorCode: code), into: &text)
+            text = try Netlify.Failure.Explanation.coder.serialize(.init(code: Int64(status.code), message: reason, errorCode: code))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
