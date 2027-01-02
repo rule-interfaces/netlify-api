@@ -39,6 +39,10 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 `.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
+## Start
+
+`swift run --traits Generator "Netlify Generator" generate --description Tests/Fixtures/swagger.yml` writes the code again, and `coverage` in the place of `generate` lists what is missing.
+
 ## Products
 
 - `Netlify` (library)
@@ -487,5 +491,3 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 ## Notice
 
 `Tests/Fixtures/swagger.yml` is Netlify's own description of its API, copied unchanged from [netlify/open-api](https://github.com/netlify/open-api/blob/master/swagger.yml). It keeps its own licence, the MIT License in `Tests/Fixtures/LICENSE`; the licences of this package cover only what we add. This package is independent of Netlify, which neither makes nor endorses it.
-
-`swift run --traits Generator "Netlify Generator" generate --description Tests/Fixtures/swagger.yml` writes the code again, and `coverage` in the place of `generate` lists what is missing.
